@@ -1,7 +1,10 @@
+import { AuthProvider } from './context/AuthContext'
+import AppRoutes from './routes/AppRoutes'
+
 export default function App() {
   return (
-    <div style={{ color: '#00e676', padding: '40px', fontFamily: 'DM Sans, sans-serif' }}>
-      Envyloop AI — scaffold working ✓
-    </div>
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
   )
 }
