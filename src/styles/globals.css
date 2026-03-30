@@ -36,8 +36,13 @@
   }
 
   ::selection {
-    background: rgba(0, 230, 118, 0.2);
-    color: #f0f2f5;
+    background: #00e676;
+    color: #0a0c0f;
+  }
+
+  ::-moz-selection {
+    background: #00e676;
+    color: #0a0c0f;
   }
 }
 
