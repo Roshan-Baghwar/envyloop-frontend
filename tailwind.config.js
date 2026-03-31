@@ -24,7 +24,7 @@ export default {
         text: {
           primary: '#f0f2f5',
           secondary: '#8b949e',
-          muted: '#4a5568',
+          muted: '#8b949e',
           green: '#00e676',
           red: '#ff4757',
         }
