@@ -42,7 +42,7 @@ function ChartTooltip({ active, payload, label }) {
 }
 
 // ── Stat card component ───────────────────────────────────────
-function StatCard({ label, value, sub, icon: Icon, iconColor, delay }) {
+function StatCard({ label, value, sub, icon: Icon, iconColor, valueColor, delay }) {
   return (
     <div
       className="card-hover p-5 flex flex-col gap-3"
@@ -66,10 +66,10 @@ function StatCard({ label, value, sub, icon: Icon, iconColor, delay }) {
 
       <div>
         <p
-          className="font-display font-bold"
+          className="font-mono font-medium"
           style={{
-            fontSize: 'clamp(1.3rem, 2.5vw, 1.7rem)',
-            color: '#f0f2f5',
+            fontSize: 'clamp(1.2rem, 2.5vw, 1.6rem)',
+            color: valueColor || '#f0f2f5',
             letterSpacing: '-0.02em',
             lineHeight: 1.1,
           }}
@@ -161,14 +161,15 @@ export default function Dashboard() {
       >
         <div>
           <h1
-            className="font-display font-bold"
+            className="font-display font-medium"
             style={{
               fontSize: 'clamp(1.3rem, 2.5vw, 1.6rem)',
-              color: '#f0f2f5',
               letterSpacing: '-0.02em',
             }}
           >
-            Welcome, {displayName} 👋
+            <span style={{ color: '#f0f2f5' }}>Welcome, </span>
+            <span style={{ color: '#00e676' }}>{displayName}</span>
+            <span> 👋</span>
           </h1>
           <p style={{ color: '#8b949e', fontSize: '13px', marginTop: '3px' }}>
             Here's your trading performance overview.
@@ -208,15 +209,16 @@ export default function Dashboard() {
         <StatCard
           label="Total P&L"
           value={formatCurrency(totalPnl)}
-          sub={pnlPositive ? 'Overall profit' : 'Overall loss'}
+          sub={pnlPositive ? 'Overall Profit' : 'Overall Loss'}
           icon={pnlPositive ? TrendingUp : TrendingDown}
           iconColor={pnlPositive ? '#00e676' : '#ff4757'}
+          valueColor={pnlPositive ? '#00e676' : '#ff4757'}
           delay={50}
         />
         <StatCard
           label="Win Rate"
           value={formatPercent(winRate)}
-          sub={`${winningTrades}W · ${losingTrades}L`}
+          sub={`${winningTrades} Win · ${losingTrades} Loss`}
           icon={Target}
           iconColor={winRate >= 50 ? '#00e676' : '#ff4757'}
           delay={100}
@@ -224,7 +226,7 @@ export default function Dashboard() {
         <StatCard
           label="Profit Factor"
           value={profitFactor > 0 ? `${profitFactor}x` : '—'}
-          sub="Gross profit / gross loss"
+          sub="Gross Profit / Gross Loss"
           icon={BarChart2Icon}
           iconColor="#00e676"
           delay={150}
@@ -232,9 +234,10 @@ export default function Dashboard() {
         <StatCard
           label="Max Drawdown"
           value={maxDrawdown > 0 ? formatCurrency(maxDrawdown) : '—'}
-          sub={`${totalTrades} total trades`}
+          sub={`${totalTrades} Total Trades`}
           icon={Activity}
-          iconColor={maxDrawdown > 500 ? '#ff4757' : '#8b949e'}
+          iconColor="#00e676"
+          valueColor={maxDrawdown > 0 ? '#f59e0b' : '#f0f2f5'}
           delay={200}
         />
       </div>
