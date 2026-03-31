@@ -96,8 +96,8 @@ export default function Sidebar() {
           style={{
             background: '#1e242c',
             color: '#ff4757',
-            border: '1px solid rgba(255,71,87,0.15)',
-            boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+            border: '1px solid rgba(255,71,87,0.4)',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.4), 0 0 8px rgba(255,71,87,0.1)',
             zIndex: 99,
           }}
         >
