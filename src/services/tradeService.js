@@ -22,7 +22,7 @@ export const tradeService = {
   },
 
   async getAnalytics() {
-    const response = await api.get('/trades/analytics')
+    const response = await api.get('/trades/analytics/summary')
     return response.data
   },
 
