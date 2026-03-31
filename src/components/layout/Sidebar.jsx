@@ -53,7 +53,6 @@ export default function Sidebar() {
             key={to}
             to={to}
             end={end}
-            title={label}
             className={({ isActive }) =>
               `nav-item group${isActive ? ' active' : ''}`
             }
@@ -86,7 +85,6 @@ export default function Sidebar() {
       {/* Logout */}
       <button
         onClick={handleLogout}
-        title="Logout"
         className="nav-item group relative mt-auto"
         style={{ color: '#8b949e' }}
       >
