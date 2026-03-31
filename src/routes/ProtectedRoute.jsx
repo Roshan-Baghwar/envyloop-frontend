@@ -14,7 +14,7 @@ export default function ProtectedRoute({ children }) {
             className="w-7 h-7 rounded-full border-2 border-t-transparent animate-spin"
             style={{ borderColor: '#00e676', borderTopColor: 'transparent' }}
           />
-          <span style={{ color: '#4a5568', fontSize: '13px' }}>Loading...</span>
+          <span style={{ color: '#8b949e', fontSize: '13px' }}>Loading...</span>
         </div>
       </div>
     )

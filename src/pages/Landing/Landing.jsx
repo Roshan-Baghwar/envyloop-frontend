@@ -80,9 +80,9 @@ export default function Landing() {
             key={item}
             href={`#${item.toLowerCase()}`}
             className="text-sm transition-colors duration-200"
-            style={{ color: '#4a5568' }}
-            onMouseEnter={(e) => (e.target.style.color = '#8b949e')}
-            onMouseLeave={(e) => (e.target.style.color = '#4a5568')}
+            style={{ color: '#8b949e' }}
+            onMouseEnter={e => e.target.style.color = '#f0f2f5'}
+            onMouseLeave={e => e.target.style.color = '#8b949e'}
         >
             {item}
         </a>
@@ -212,7 +212,7 @@ export default function Landing() {
             <div className="w-3 h-3 rounded-full" style={{ background: '#ff4757' }} />
             <div className="w-3 h-3 rounded-full" style={{ background: '#ffa502' }} />
             <div className="w-3 h-3 rounded-full" style={{ background: '#00e676' }} />
-            <span style={{ color: '#4a5568', fontSize: '12px', marginLeft: '8px', fontFamily: 'JetBrains Mono' }}>
+            <span style={{ color: '#8b949e', fontSize: '12px', marginLeft: '8px', fontFamily: 'JetBrains Mono' }}>
               envyloop.ai/dashboard
             </span>
           </div>
@@ -230,7 +230,7 @@ export default function Landing() {
                 className="rounded-xl p-4"
                 style={{ background: '#13171d', border: '1px solid rgba(255,255,255,0.05)' }}
               >
-                <p style={{ color: '#4a5568', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px' }}>
+                <p style={{ color: '#8b949e', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px' }}>
                   {label}
                 </p>
                 <p className="font-display font-bold" style={{ color, fontSize: '20px', letterSpacing: '-0.02em' }}>
@@ -247,7 +247,7 @@ export default function Landing() {
               style={{ background: '#13171d', border: '1px solid rgba(255,255,255,0.05)' }}
             >
               <div className="flex items-center justify-between mb-4">
-                <p style={{ color: '#4a5568', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <p style={{ color: '#8b949e', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   Equity Curve
                 </p>
                 <div className="badge-green">+12.4%</div>
@@ -290,7 +290,7 @@ export default function Landing() {
               >
                 {value}
               </p>
-              <p style={{ color: '#4a5568', fontSize: '13px' }}>{label}</p>
+              <p style={{ color: '#8b949e', fontSize: '13px' }}>{label}</p>
             </div>
           ))}
         </div>
@@ -300,7 +300,7 @@ export default function Landing() {
       <section id="features" className="py-24 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
-            <p className="label mb-3" style={{ color: '#4a5568' }}>What we do</p>
+            <p className="label mb-3" style={{ color: '#8b949e' }}>What we do</p>
             <h2
               className="font-display font-bold"
               style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', color: '#f0f2f5', letterSpacing: '-0.02em' }}
@@ -332,7 +332,7 @@ export default function Landing() {
                   >
                     {title}
                   </h3>
-                  <p style={{ color: '#4a5568', fontSize: '13px', lineHeight: '1.6' }}>{desc}</p>
+                  <p style={{ color: '#8b949e', fontSize: '13px', lineHeight: '1.6' }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -382,7 +382,7 @@ export default function Landing() {
             Envyloop AI
           </span>
         </div>
-        <p style={{ color: '#4a5568', fontSize: '12px' }}>
+        <p style={{ color: '#8b949e', fontSize: '12px' }}>
           © {new Date().getFullYear()} Envyloop AI. Built for traders who take performance seriously.
         </p>
       </footer>
