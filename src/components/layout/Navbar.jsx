@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { Search, Bell, ChevronDown, User } from 'lucide-react'
+import { Bell, Zap, ZapOff } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
 const routeLabels = {
@@ -11,17 +11,54 @@ const routeLabels = {
   '/dashboard/settings': 'Settings',
 }
 
+function UTCClock() {
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date()
+      const h = String(now.getUTCHours()).padStart(2, '0')
+      const m = String(now.getUTCMinutes()).padStart(2, '0')
+      const s = String(now.getUTCSeconds()).padStart(2, '0')
+      setTime(`${h}:${m}:${s}`)
+    }
+    update()
+    const interval = setInterval(update, 1000)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <div
+      className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg"
+      style={{
+        background: '#13171d',
+        border: '1px solid rgba(255,255,255,0.05)',
+      }}
+    >
+      <span
+        className="font-mono"
+        style={{ color: '#8b949e', fontSize: '11px', letterSpacing: '0.05em' }}
+      >
+        UTC
+      </span>
+      <span
+        className="font-mono font-medium"
+        style={{ color: '#f0f2f5', fontSize: '12px', letterSpacing: '0.05em' }}
+      >
+        {time}
+      </span>
+    </div>
+  )
+}
+
 export default function Navbar() {
   const { user } = useAuth()
   const location = useLocation()
-  const [searchFocused, setSearchFocused] = useState(false)
+  const [hasNotifications] = useState(true)
 
   const pageLabel = routeLabels[location.pathname] || 'Dashboard'
-
-  // Extract name and short ID from email
-  const emailName = user?.email?.split('@')[0] || 'Trader'
-  const displayName = emailName.charAt(0).toUpperCase() + emailName.slice(1)
-  const shortId = user?.id?.slice(0, 8).toUpperCase() || '—'
+  const initial = user?.email?.charAt(0).toUpperCase() || '?'
+  const binanceConnected = user?.binance_connected || false
 
   return (
     <header
@@ -46,96 +83,89 @@ export default function Navbar() {
       {/* Right — controls */}
       <div className="flex items-center gap-3">
 
-        {/* Search */}
+        {/* UTC Clock */}
+        <UTCClock />
+
+        {/* Binance connection status */}
         <div
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all duration-200"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg"
           style={{
-            background: '#181c22',
-            border: `1px solid ${searchFocused
-              ? 'rgba(0,230,118,0.25)'
+            background: '#13171d',
+            border: `1px solid ${binanceConnected
+              ? 'rgba(0,230,118,0.15)'
               : 'rgba(255,255,255,0.05)'}`,
-            width: searchFocused ? '200px' : '140px',
-            transition: 'all 0.2s ease',
           }}
         >
-          <Search size={13} style={{ color: '#8b949e', flexShrink: 0 }} />
-          <input
-            type="text"
-            placeholder="Search..."
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => setSearchFocused(false)}
+          {binanceConnected ? (
+            <Zap
+              size={12}
+              style={{ color: '#00e676' }}
+              strokeWidth={2}
+            />
+          ) : (
+            <ZapOff
+              size={12}
+              style={{ color: '#8b949e' }}
+              strokeWidth={2}
+            />
+          )}
+          <span
+            className="text-xs font-medium"
             style={{
-              background: 'transparent',
-              border: 'none',
-              outline: 'none',
-              color: '#8b949e',
-              fontSize: '12px',
-              fontFamily: 'DM Sans, sans-serif',
-              width: '100%',
+              color: binanceConnected ? '#00e676' : '#8b949e',
+              fontSize: '11px',
             }}
-          />
+          >
+            {binanceConnected ? 'Binance Connected' : 'Binance Disconnected'}
+          </span>
         </div>
 
         {/* Notification bell */}
         <button
-          className="relative w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
-          style={{ color: '#8b949e' }}
-          onMouseEnter={e => e.currentTarget.style.background = '#181c22'}
-          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-        >
-          <Bell size={16} strokeWidth={1.5} />
-          {/* Red dot */}
-          <span
-            className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full"
-            style={{ background: '#ff4757' }}
-          />
-        </button>
-
-        {/* Profile capsule — matching the reference image */}
-        <div
-          className="flex items-center gap-2.5 px-3 py-1.5 rounded-full cursor-pointer
-                     transition-all duration-200"
+          className="relative w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200"
           style={{
-            background: '#181c22',
-            border: '1px solid rgba(255,255,255,0.07)',
+            background: '#13171d',
+            border: '1px solid rgba(255,255,255,0.05)',
+            color: '#8b949e',
           }}
           onMouseEnter={e => {
-            e.currentTarget.style.borderColor = 'rgba(0,230,118,0.2)'
-            e.currentTarget.style.background = '#1e242c'
+            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)'
+            e.currentTarget.style.color = '#f0f2f5'
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)'
-            e.currentTarget.style.background = '#181c22'
+            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.05)'
+            e.currentTarget.style.color = '#8b949e'
           }}
         >
-          {/* Avatar circle */}
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0"
-            style={{
-              background: 'linear-gradient(135deg, #00e676 0%, #00c853 100%)',
-            }}
-          >
-            <User size={13} color="#0a0c0f" strokeWidth={2.5} />
-          </div>
-
-          {/* Name + ID */}
-          <div className="hidden sm:flex flex-col leading-none">
+          <Bell size={15} strokeWidth={1.5} />
+          {hasNotifications && (
             <span
-              className="font-display font-semibold"
-              style={{ color: '#f0f2f5', fontSize: '12px', letterSpacing: '-0.01em' }}
-            >
-              {displayName}
-            </span>
-            <span
-              className="font-mono"
-              style={{ color: '#8b949e', fontSize: '10px', marginTop: '2px' }}
-            >
-              {shortId}
-            </span>
-          </div>
+              className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full"
+              style={{ background: '#ff4757' }}
+            />
+          )}
+        </button>
 
-          {/* Chevron */}
-          <ChevronDown size={13} style={{ color: '#8b949e', flexShrink: 0 }} />
+        {/* Avatar */}
+        <div
+          className="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer
+                     transition-all duration-200 flex-shrink-0"
+          style={{
+            background: 'linear-gradient(135deg, #00e676 0%, #00c853 100%)',
+            boxShadow: '0 0 12px rgba(0,230,118,0.2)',
+            fontSize: '13px',
+            fontWeight: '600',
+            color: '#0a0c0f',
+            fontFamily: 'Space Grotesk, sans-serif',
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.boxShadow = '0 0 20px rgba(0,230,118,0.35)'
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.boxShadow = '0 0 12px rgba(0,230,118,0.2)'
+          }}
+        >
+          {initial}
         </div>
 
       </div>
