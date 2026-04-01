@@ -5,6 +5,7 @@ import Login from '../pages/Auth/Login'
 import Register from '../pages/Auth/Register'
 import DashboardLayout from '../components/layout/DashboardLayout'
 import Dashboard from '../pages/Dashboard/Dashboard'
+import Trades from '../pages/Trades/Trades'
 
 const Placeholder = ({ name }) => (
   <div style={{ color: '#00e676', padding: '40px', fontFamily: 'DM Sans, sans-serif' }}>
@@ -28,7 +29,7 @@ export default function AppRoutes() {
         }
       >
         <Route index element={<Dashboard />} />
-        <Route path="trades" element={<Placeholder name="Trade Journal" />} />
+        <Route path="trades" element={<Trades />} />
         <Route path="analytics" element={<Placeholder name="Analytics" />} />
         <Route path="ai-insights" element={<Placeholder name="AI Insights" />} />
         <Route path="settings" element={<Placeholder name="Settings" />} />

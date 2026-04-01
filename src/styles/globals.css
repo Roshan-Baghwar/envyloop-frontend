@@ -80,6 +80,12 @@
     box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
   }
 
+  /* Dark select dropdowns */
+  select.input-field option {
+    background: #181c22;
+    color: #f0f2f5;
+  }
+
   /* --- Buttons --- */
   .btn-primary {
     display: inline-flex;
