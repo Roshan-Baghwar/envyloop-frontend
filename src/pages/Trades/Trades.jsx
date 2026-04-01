@@ -109,7 +109,7 @@ export default function Trades() {
       >
         <div>
           <h1
-            className="font-display font-normal"
+            className="font-display font-medium"
             style={{
               fontSize: 'clamp(1.3rem, 2.5vw, 1.6rem)',
               letterSpacing: '-0.02em',
@@ -119,7 +119,7 @@ export default function Trades() {
             <span style={{ color: '#00e676' }}>Journal</span>
           </h1>
           <p style={{ color: '#8b949e', fontSize: '13px', marginTop: '3px' }}>
-            {filteredTrades.length} trades · {openTrades} open
+            {filteredTrades.length} Trades · {openTrades} Open
           </p>
         </div>
 
