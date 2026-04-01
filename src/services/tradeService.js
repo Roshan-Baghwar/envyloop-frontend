@@ -31,6 +31,11 @@ export const tradeService = {
     return response.data
   },
 
+  async getTimeframeAnalytics() {
+    const response = await api.get('/trades/analytics/timeframe')
+    return response.data
+  },
+
   async getDailyPnl() {
     const response = await api.get('/trades/analytics/daily')
     return response.data

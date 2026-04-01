@@ -61,7 +61,7 @@ export default function Login() {
             className="font-display font-bold text-2xl"
             style={{ color: '#f0f2f5', letterSpacing: '-0.02em' }}
           >
-            Welcome back
+            Welcome Back!
           </h1>
           <p className="text-sm mt-1" style={{ color: '#4a5568' }}>
             Sign in to your Envyloop account
