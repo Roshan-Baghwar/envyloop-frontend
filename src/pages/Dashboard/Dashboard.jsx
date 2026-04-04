@@ -139,7 +139,7 @@ export default function Dashboard() {
       const [analyticsData, curveData, tradesData, openTradesData, insightsData] = await Promise.all([
         tradeService.getAnalytics(),
         tradeService.getEquityCurve(),
-        tradeService.getTrades({ limit: 5 }),
+        tradeService.getTrades({ limit: 8 }),
         tradeService.getTrades({ is_open: true, limit: 3 }),
         fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000'}/insights/`, {
           headers: { Authorization: `Bearer ${localStorage.getItem('envyloop_token')}` }
@@ -282,10 +282,10 @@ export default function Dashboard() {
       </div>
 
       {/* ── Main two-column layout ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-stretch">
 
         {/* ── Left (3/4) — Equity curve + Recent trades ── */}
-        <div className="lg:col-span-3 space-y-5">
+        <div className="lg:col-span-3 flex flex-col h-full gap-5">
 
           {/* Equity curve */}
           <div
@@ -372,13 +372,16 @@ export default function Dashboard() {
             )}
           </div>
 
-          {/* Recent trades */}
+          {/* Recent trades - Extended to match Binance card bottom */}
           <div
-            className="card"
-            style={{ opacity: 0, animation: 'fadeUp 0.5s ease 300ms forwards' }}
+            className="card flex flex-col flex-1"
+            style={{ 
+              opacity: 0, 
+              animation: 'fadeUp 0.5s ease 300ms forwards',
+            }}
           >
             <div
-              className="flex items-center justify-between px-5 pt-5 pb-4"
+              className="flex items-center justify-between px-5 pt-5 pb-4 flex-shrink-0"
               style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
             >
               <div>
@@ -409,14 +412,14 @@ export default function Dashboard() {
             </div>
 
             {recentTrades.length === 0 ? (
-              <div className="flex items-center justify-center py-12">
+              <div className="flex-1 flex items-center justify-center py-12">
                 <p style={{ color: '#8b949e', fontSize: '13px' }}>
                   No trades yet.{' '}
                   <Link to="/dashboard/trades" style={{ color: '#00e676' }}>Add your first trade</Link>
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="flex-1 overflow-x-auto min-h-0">
                 <table className="data-table">
                   <thead>
                     <tr>
@@ -476,12 +479,12 @@ export default function Dashboard() {
 
         </div>
 
-        {/* ── Right (1/4) — Quick stats, Open trades, AI Score ── */}
-        <div className="space-y-4">
+        {/* ── Right (1/4) — Quick stats, Open trades, AI Score, Binance ── */}
+        <div className="flex flex-col h-full gap-4">
 
           {/* Quick stats */}
           <div
-            className="card p-5 min-h-[280px] flex flex-col"
+            className="card p-5 min-h-[320px] flex flex-col"
             style={{ opacity: 0, animation: 'fadeUp 0.5s ease 200ms forwards' }}
           >
             <p className="label mb-4">Quick Stats</p>
@@ -509,7 +512,7 @@ export default function Dashboard() {
 
           {/* Open trades */}
           <div
-            className="card p-5"
+            className="card p-5 flex-1"
             style={{ opacity: 0, animation: 'fadeUp 0.5s ease 250ms forwards' }}
           >
             <div className="flex items-center justify-between mb-4">
@@ -599,7 +602,7 @@ export default function Dashboard() {
 
           {/* Binance status */}
           <div
-            className="card p-5"
+            className="card p-5 mt-auto"
             style={{ opacity: 0, animation: 'fadeUp 0.5s ease 350ms forwards' }}
           >
             <div className="flex items-center justify-between">
