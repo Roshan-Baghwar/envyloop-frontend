@@ -282,17 +282,17 @@ export default function Dashboard() {
       </div>
 
       {/* ── Main two-column layout ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start">
 
-        {/* ── Left (2/3) — Equity curve + Recent trades ── */}
-        <div className="lg:col-span-2 space-y-5">
+        {/* ── Left (3/4) — Equity curve + Recent trades ── */}
+        <div className="lg:col-span-3 space-y-5">
 
           {/* Equity curve */}
           <div
-            className="card p-6"
+            className="card p-6 h-[320px] flex flex-col"
             style={{ opacity: 0, animation: 'fadeUp 0.5s ease 250ms forwards' }}
           >
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-5 flex-shrink-0">
               <div>
                 <p className="label mb-1">Performance</p>
                 <h2 className="font-display font-semibold" style={{ color: '#f0f2f5', fontSize: '15px' }}>
@@ -308,7 +308,7 @@ export default function Dashboard() {
             </div>
 
             {equityCurve.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-56 gap-3">
+              <div className="flex flex-col items-center justify-center flex-1 gap-3">
                 <div
                   className="w-12 h-12 rounded-2xl flex items-center justify-center"
                   style={{ background: 'rgba(0,230,118,0.08)', border: '1px solid rgba(0,230,118,0.12)' }}
@@ -321,35 +321,54 @@ export default function Dashboard() {
                 </Link>
               </div>
             ) : (
-              <ResponsiveContainer width="100%" height={220}>
-                <AreaChart data={equityCurve} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={pnlPositive ? '#00e676' : '#ff4757'} stopOpacity={0.12} />
-                      <stop offset="100%" stopColor={pnlPositive ? '#00e676' : '#ff4757'} stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.03)" vertical={false} />
-                  <XAxis
-                    dataKey="date"
-                    tick={{ fill: '#8b949e', fontSize: 11, fontFamily: 'DM Sans' }}
-                    axisLine={false} tickLine={false} dy={8}
-                  />
-                  <YAxis
-                    tick={{ fill: '#8b949e', fontSize: 11, fontFamily: 'JetBrains Mono' }}
-                    axisLine={false} tickLine={false}
-                    tickFormatter={v => `$${Math.abs(v) >= 1000 ? (v / 1000).toFixed(1) + 'k' : v}`}
-                    width={55}
-                  />
-                  <Tooltip content={<ChartTooltip />} cursor={{ stroke: 'rgba(255,255,255,0.06)', strokeWidth: 1 }} />
-                  <Area
-                    type="monotone" dataKey="equity"
-                    stroke={pnlPositive ? '#00e676' : '#ff4757'} strokeWidth={2}
-                    fill="url(#equityGrad)" dot={false}
-                    activeDot={{ r: 4, fill: pnlPositive ? '#00e676' : '#ff4757', strokeWidth: 0 }}
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
+              <div className="flex-1 min-h-0">
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={equityCurve} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="equityGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor={pnlPositive ? '#00e676' : '#ff4757'} stopOpacity={0.12} />
+                        <stop offset="100%" stopColor={pnlPositive ? '#00e676' : '#ff4757'} stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid stroke="rgba(255,255,255,0.03)" vertical={false} />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fill: '#8b949e', fontSize: 11, fontFamily: 'DM Sans' }}
+                      axisLine={false} tickLine={false} dy={8}
+                    />
+                    <YAxis
+                      tick={{ fill: '#8b949e', fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                      axisLine={false} tickLine={false}
+                      tickFormatter={(v) =>
+                        `$${Math.abs(v) >= 1000
+                          ? (v / 1000).toFixed(1) + 'k'
+                          : v}`
+                      }
+                      width={55}
+                    />
+                    <Tooltip
+                      content={<ChartTooltip />}
+                      cursor={{
+                        stroke: 'rgba(255,255,255,0.06)',
+                        strokeWidth: 1,
+                      }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="equity"
+                      stroke={pnlPositive ? '#00e676' : '#ff4757'}
+                      strokeWidth={2}
+                      fill="url(#equityGrad)"
+                      dot={false}
+                      activeDot={{
+                        r: 4,
+                        fill: pnlPositive ? '#00e676' : '#ff4757',
+                        strokeWidth: 0,
+                      }}
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              </div>
             )}
           </div>
 
@@ -457,32 +476,34 @@ export default function Dashboard() {
 
         </div>
 
-        {/* ── Right (1/3) — Quick stats, Open trades, AI Score ── */}
+        {/* ── Right (1/4) — Quick stats, Open trades, AI Score ── */}
         <div className="space-y-4">
 
           {/* Quick stats */}
           <div
-            className="card p-5"
+            className="card p-5 min-h-[280px] flex flex-col"
             style={{ opacity: 0, animation: 'fadeUp 0.5s ease 200ms forwards' }}
           >
             <p className="label mb-4">Quick Stats</p>
-            <div className="space-y-0">
-              {[
-                { label: 'Best Trade', value: formatCurrency(bestTrade), color: '#00e676' },
-                { label: 'Worst Trade', value: formatCurrency(worstTrade), color: '#ff4757' },
-                { label: 'Avg Risk/Reward', value: avgRR > 0 ? `${avgRR}:1` : '—', color: '#f0f2f5' },
-                { label: 'Commission Paid', value: formatCurrency(totalCommission), color: '#f59e0b' },
-                { label: 'Open Positions', value: openCount.toString(), color: openCount > 0 ? '#00e676' : '#8b949e' },
-              ].map(({ label, value, color }) => (
-                <div
-                  key={label}
-                  className="flex items-center justify-between py-2.5"
-                  style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
-                >
-                  <span style={{ color: '#8b949e', fontSize: '12px' }}>{label}</span>
-                  <span className="font-mono font-medium" style={{ color, fontSize: '12px' }}>{value}</span>
-                </div>
-              ))}
+            <div className="flex-1 flex flex-col justify-center">
+              <div className="space-y-0">
+                {[
+                  { label: 'Best Trade', value: formatCurrency(bestTrade), color: '#00e676' },
+                  { label: 'Worst Trade', value: formatCurrency(worstTrade), color: '#ff4757' },
+                  { label: 'Avg Risk/Reward', value: avgRR > 0 ? `${avgRR}:1` : '—', color: '#f0f2f5' },
+                  { label: 'Commission Paid', value: formatCurrency(totalCommission), color: '#f59e0b' },
+                  { label: 'Open Positions', value: openCount.toString(), color: openCount > 0 ? '#00e676' : '#8b949e' },
+                ].map(({ label, value, color }) => (
+                  <div
+                    key={label}
+                    className="flex items-center justify-between py-2.5"
+                    style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
+                  >
+                    <span style={{ color: '#8b949e', fontSize: '12px' }}>{label}</span>
+                    <span className="font-mono font-medium" style={{ color, fontSize: '12px' }}>{value}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
