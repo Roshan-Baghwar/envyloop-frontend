@@ -282,10 +282,10 @@ export default function Dashboard() {
       </div>
 
       {/* ── Main two-column layout ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch">
 
         {/* ── Left (3/4) — Equity curve + Recent trades ── */}
-        <div className="lg:col-span-3 flex flex-col h-full gap-5">
+        <div className="lg:col-span-3 flex flex-col h-full gap-4">
 
           {/* Equity curve */}
           <div
