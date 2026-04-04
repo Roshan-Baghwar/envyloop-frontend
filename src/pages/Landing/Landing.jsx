@@ -111,7 +111,7 @@ export default function Landing() {
         <div
           className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] pointer-events-none"
           style={{
-            background: 'radial-gradient(ellipse at 50% 0%, rgba(0,230,118,0.08) 0%, transparent 70%)',
+            background: 'transparent',
           }}
         />
 
@@ -200,7 +200,7 @@ export default function Landing() {
           style={{
             border: '1px solid rgba(255,255,255,0.06)',
             background: '#111418',
-            boxShadow: '0 40px 100px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,230,118,0.05)',
+            boxShadow: '0 12px 24px rgba(0,0,0,0.16)',
             animation: 'fadeUp 0.8s ease 0.4s both',
           }}
         >
@@ -345,8 +345,8 @@ export default function Landing() {
         <div
           className="max-w-2xl mx-auto text-center rounded-2xl p-12"
           style={{
-            background: 'linear-gradient(135deg, rgba(0,230,118,0.06) 0%, rgba(0,188,212,0.04) 100%)',
-            border: '1px solid rgba(0,230,118,0.12)',
+            background: '#111418',
+            border: '1px solid rgba(255,255,255,0.06)',
           }}
         >
           <TrendingUp size={32} color="#00e676" className="mx-auto mb-4" />
