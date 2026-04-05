@@ -163,9 +163,9 @@ export default function Landing() {
           }}
         />
 
-        {/* Grid lines */}
+        {/* Grid lines overlay */}
         <div
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none opacity-20"
           style={{
             backgroundImage: `
               linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
@@ -199,20 +199,20 @@ export default function Landing() {
             fontSize: 'clamp(2.6rem, 6vw, 4.8rem)',
             color: '#f0f2f5',
             letterSpacing: '-0.03em',
-            maxWidth: '820px',
+            maxWidth: '840px',
             animation: 'fadeUp 0.7s ease 0.1s both',
           }}
         >
-          Stop trading blind.{' '}
+           Your Personal{' '}
           <span
             style={{
-              background: 'linear-gradient(135deg, #00e676 0%, #00bcd4 100%)',
+              background: 'linear-gradient(135deg, #00e676, #00bcd4)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
             }}
           >
-            Start trading smart.
+            AI Trading Coach
           </span>
         </h1>
 
@@ -226,7 +226,7 @@ export default function Landing() {
             animation: 'fadeUp 0.7s ease 0.2s both',
           }}
         >
-          Envyloop AI connects to your Binance Futures account, analyzes every trade,
+          Envyloop AI connects to your Trading account, analyzes every trade,
           and tells you exactly what behavioral patterns are costing you money.
         </p>
 
