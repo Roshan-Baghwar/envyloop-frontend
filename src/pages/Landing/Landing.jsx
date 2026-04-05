@@ -87,15 +87,15 @@ export default function Landing() {
 
       {/* ── Navbar ── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 h-16"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center px-8 h-16"
         style={{
           background: 'rgba(10,12,15,0.85)',
           backdropFilter: 'blur(16px)',
           borderBottom: '1px solid rgba(255,255,255,0.05)',
         }}
       >
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5">
+        {/* Logo — left */}
+        <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center"
             style={{
@@ -113,8 +113,8 @@ export default function Landing() {
           </span>
         </Link>
 
-        {/* Nav links */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Nav links — absolutely centered */}
+        <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           {navLinks.map(({ label, href }) => (
             <a
               key={label}
@@ -129,8 +129,8 @@ export default function Landing() {
           ))}
         </div>
 
-        {/* CTA */}
-        <div className="flex items-center gap-3">
+        {/* CTA — right */}
+        <div className="flex items-center gap-3 ml-auto">
           <Link
             to="/login"
             className="text-sm font-medium transition-colors duration-200"
@@ -203,7 +203,7 @@ export default function Landing() {
             animation: 'fadeUp 0.7s ease 0.1s both',
           }}
         >
-           Your Personal{' '}
+          Your Personal{' '}
           <span
             style={{
               background: 'linear-gradient(135deg, #00e676, #00bcd4)',
@@ -435,7 +435,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Features ── */}
+      {/* Features Section */}
       <section id="features" className="py-28 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
@@ -481,7 +481,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── How it works ── */}
+      {/* How it works Section */}
       <section
         id="how-it-works"
         className="py-28 px-6"
@@ -543,11 +543,10 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── What's included ── */}
+      {/* What's included + AI Insights */}
       <section id="analytics" className="py-28 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Left — text */}
             <div>
               <p className="label mb-3">Everything included</p>
               <h2
@@ -591,7 +590,7 @@ export default function Landing() {
               </Link>
             </div>
 
-            {/* Right — AI insights preview card */}
+            {/* AI Insights Preview */}
             <div
               className="rounded-2xl overflow-hidden"
               style={{
@@ -600,7 +599,6 @@ export default function Landing() {
                 boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
               }}
             >
-              {/* Card header */}
               <div
                 className="flex items-center gap-3 px-5 py-4"
                 style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}
@@ -617,7 +615,6 @@ export default function Landing() {
                 <div className="badge-green ml-auto">3 patterns found</div>
               </div>
 
-              {/* Mock insights */}
               <div className="p-4 space-y-3">
                 {[
                   {
@@ -673,7 +670,6 @@ export default function Landing() {
                   </div>
                 ))}
 
-                {/* Score */}
                 <div
                   className="rounded-xl p-4 flex items-center justify-between"
                   style={{ background: '#13171d', border: '1px solid rgba(255,255,255,0.05)' }}
@@ -699,7 +695,7 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── CTA Banner ── */}
+      {/* CTA Banner */}
       <section
         className="py-24 px-6"
         style={{
@@ -755,13 +751,12 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Footer ── */}
+      {/* Footer */}
       <footer
         className="py-12 px-8"
         style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
       >
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Logo */}
           <div className="flex items-center gap-2">
             <div
               className="w-6 h-6 rounded-md flex items-center justify-center"
@@ -774,7 +769,6 @@ export default function Landing() {
             </span>
           </div>
 
-          {/* Links */}
           <div className="flex items-center gap-6">
             {[
               { label: 'Features', href: '#features' },
@@ -808,7 +802,6 @@ export default function Landing() {
             )}
           </div>
 
-          {/* Copyright */}
           <p style={{ color: '#8b949e', fontSize: '12px' }}>© {new Date().getFullYear()} Envyloop AI</p>
         </div>
       </footer>
