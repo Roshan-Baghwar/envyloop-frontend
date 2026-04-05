@@ -130,7 +130,7 @@ export default function Landing() {
         </div>
 
         {/* CTA — right */}
-        <div className="flex items-center gap-3 ml-auto">
+        <div className="flex items-center gap-6 ml-auto">
           <Link
             to="/login"
             className="text-sm font-medium transition-colors duration-200"
@@ -146,7 +146,6 @@ export default function Landing() {
             style={{ fontSize: '13px', padding: '8px 20px' }}
           >
             Get Started
-            <ArrowRight size={14} />
           </Link>
         </div>
       </nav>
