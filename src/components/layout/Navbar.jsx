@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 import { Bell, Zap, ZapOff } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 
@@ -59,8 +59,8 @@ export default function Navbar() {
   const pageLabel = routeLabels[location.pathname] || 'Dashboard'
   const initial = user?.email?.charAt(0).toUpperCase() || '?'
   const avatarUrl = user?.avatar_url
-  ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}${user.avatar_url}`
-  : null
+    ? `${import.meta.env.VITE_API_URL || 'http://localhost:8000'}${user.avatar_url}`
+    : null
   const binanceConnected = user?.binance_connected || false
 
   return (
@@ -149,33 +149,35 @@ export default function Navbar() {
           )}
         </button>
 
-        {/* Avatar */}
-        <div
-          className="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer
-                    transition-all duration-200 flex-shrink-0 overflow-hidden"
-          style={{
-            background: avatarUrl
-              ? 'transparent'
-              : 'linear-gradient(135deg, #00e676 0%, #00c853 100%)',
-            boxShadow: '0 0 12px rgba(0,230,118,0.2)',
-            fontSize: '13px',
-            fontWeight: '600',
-            color: '#0a0c0f',
-            fontFamily: 'Space Grotesk, sans-serif',
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.boxShadow = '0 0 20px rgba(0,230,118,0.35)'
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.boxShadow = '0 0 12px rgba(0,230,118,0.2)'
-          }}
-        >
-          {avatarUrl ? (
-            <img src={avatarUrl} alt="avatar" className="w-full h-full object-cover" />
-          ) : (
-            initial
-          )}
-        </div>
+        {/* Avatar - Now wrapped with Link */}
+        <Link to="/dashboard/settings">
+          <div
+            className="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer
+                      transition-all duration-200 flex-shrink-0 overflow-hidden"
+            style={{
+              background: avatarUrl
+                ? 'transparent'
+                : 'linear-gradient(135deg, #00e676 0%, #00c853 100%)',
+              boxShadow: '0 0 12px rgba(0,230,118,0.2)',
+              fontSize: '13px',
+              fontWeight: '600',
+              color: '#0a0c0f',
+              fontFamily: 'Space Grotesk, sans-serif',
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.boxShadow = '0 0 20px rgba(0,230,118,0.35)'
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.boxShadow = '0 0 12px rgba(0,230,118,0.2)'
+            }}
+          >
+            {avatarUrl ? (
+              <img src={avatarUrl} alt="avatar" className="w-full h-full object-cover" />
+            ) : (
+              initial
+            )}
+          </div>
+        </Link>
 
       </div>
     </header>
